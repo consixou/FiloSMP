@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shield Network – Minecraft Java 1.21.10</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
-<link rel="icon" href="https://i.pinimg.com/736x/97/5d/86/975d868bd40b418decef530f26f4da3f.jpg" type="image/jpeg">
+<link rel="icon" href="https://raw.githubusercontent.com/consixou/Shield-Network-Launcher/main/src/assets/images/icon/icon.png" type="image/png">
 <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   :root{
@@ -47,9 +47,9 @@
   .nav-links{display:flex;gap:4px;flex:1}
   .nav-links a{color:#a3a3a3;text-decoration:none;font-size:15px;font-weight:700;padding:8px 16px;border-radius:999px;transition:background .2s,color .2s}
   .nav-links a:hover{background:rgba(34,197,94,0.15);color:var(--green)}
-  .nav-play{background:var(--green);color:#0a0a0a;border:none;padding:10px 24px;border-radius:999px;font-weight:900;font-size:15px;font-family:'Nunito',sans-serif;cursor:none;display:flex;align-items:center;gap:8px;transition:all .2s;box-shadow:0 4px 16px rgba(34,197,94,0.4);white-space:nowrap}
+  .nav-play{background:var(--green);color:#0a0a0a;border:none;padding:10px 24px;border-radius:999px;font-weight:900;font-size:15px;font-family:'Nunito',sans-serif;cursor:none;display:flex;align-items:center;gap:8px;transition:all .2s;box-shadow:0 4px 16px rgba(34,197,94,0.4);white-space:nowrap;text-decoration:none}
   .nav-play:hover{background:var(--green2);transform:scale(1.04);box-shadow:0 6px 24px rgba(34,197,94,0.5)}
-  .nav-play::before{content:'📋';font-size:12px}
+  .nav-play::before{content:'⬇️';font-size:12px}
 
   .main{position:relative;z-index:1;max-width:900px;margin:28px auto 40px;padding:0 16px}
 
@@ -84,14 +84,11 @@
   }
   .card-hero-text h1{font-size:clamp(20px,3vw,28px);font-weight:900;color:white;line-height:1.2;margin-bottom:12px}
   .card-hero-text h1 span{color:var(--green)}
-  .card-hero-ip{display:flex;align-items:center;gap:0;background:rgba(34,197,94,.08);border:1.5px solid rgba(34,197,94,.25);border-radius:12px;overflow:hidden}
-  .card-hero-ip span{padding:10px 14px;font-family:'Courier New',monospace;font-size:14px;font-weight:700;color:white;user-select:all}
-  .card-hero-ip button{padding:10px 16px;background:var(--green);border:none;color:#0a0a0a;font-weight:900;font-size:13px;font-family:'Nunito',sans-serif;cursor:none;transition:background .2s;white-space:nowrap}
-  .card-hero-ip button:hover{background:var(--green2)}
   .card-hero-badge{background:rgba(34,197,94,.15);border:1.5px solid rgba(34,197,94,.35);color:var(--green);padding:5px 14px;border-radius:999px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:6px;margin-bottom:12px}
   .card-hero-badge span{width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
   @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}50%{box-shadow:0 0 0 5px rgba(34,197,94,0)}}
   .card-hero-img{width:110px;height:110px;flex-shrink:0;object-fit:contain;filter:drop-shadow(0 0 20px rgba(34,197,94,.6));animation:bob 3.5s ease-in-out infinite}
+  .hero-wordmark{max-width:260px;width:100%;height:auto;display:block;margin-top:4px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4))}
 
   .card-play{
     grid-column:2;grid-row:2;
@@ -141,14 +138,9 @@
   .step-n{font-size:42px;font-weight:900;color:rgba(34,197,94,.25);line-height:1;margin-bottom:8px}
   .step-title{font-size:16px;font-weight:900;color:white;margin-bottom:6px}
   .step-desc{font-size:13px;color:rgba(255,255,255,.7);line-height:1.6}
-  .step-ip{display:inline-block;background:rgba(34,197,94,.15);color:var(--green);font-family:'Courier New',monospace;font-size:13px;padding:4px 12px;border-radius:8px;margin-top:8px;font-weight:700;cursor:pointer;border:1px solid rgba(34,197,94,.3)}
-
   footer{position:relative;z-index:1;text-align:center;padding:0 16px 32px;color:rgba(255,255,255,.5);font-size:13px;font-weight:700}
   footer strong{color:var(--green)}
   footer a{color:var(--green)}
-
-  .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--green);color:#0a0a0a;padding:12px 24px;font-weight:800;font-size:14px;z-index:999;transition:transform .3s ease;pointer-events:none;border-radius:999px;box-shadow:0 8px 24px rgba(34,197,94,.3)}
-  .toast.show{transform:translateX(-50%) translateY(0)}
 
   @media(max-width:650px){
     .grid{grid-template-columns:1fr;grid-template-rows:auto}
@@ -171,13 +163,14 @@
 
 <!-- Nav -->
 <nav>
-  <div class="nav-logo"><img src="https://i.pinimg.com/736x/97/5d/86/975d868bd40b418decef530f26f4da3f.jpg" alt="Shield Network"></div>
+  <div class="nav-logo"><img src="https://raw.githubusercontent.com/consixou/Shield-Network-Launcher/main/src/assets/images/icon/icon.png" alt="Shield Network"></div>
   <div class="nav-links">
+    <a href="#telecharger">Launcher</a>
     <a href="#rejoindre">Rejoindre</a>
     <a href="#features">Fonctionnalités</a>
     <a href="https://discord.gg/58KawdBNRG" target="_blank">Discord</a>
   </div>
-  <button class="nav-play" onclick="copyIP()">Copier l'IP</button>
+  <a id="nav-dl" class="nav-play" href="https://github.com/consixou/Shield-Network-Launcher/releases" target="_blank" rel="noopener">Télécharger</a>
 </nav>
 
 <!-- Main grid -->
@@ -196,23 +189,51 @@
     <div class="card card-hero" id="features">
       <div class="card-hero-text">
         <div class="card-hero-badge"><span></span> Serveur actif</div>
-        <h1>Bienvenue sur<br><span>Shield Network</span></h1>
-        <div class="card-hero-ip">
-          <span>filo.helloserv.net</span>
-          <button onclick="copyIP()">📋 Copier</button>
-        </div>
+        <h1>Bienvenue sur</h1>
+        <img src="data:image/png;base64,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" alt="Shield Network" class="hero-wordmark">
       </div>
-      <img src="https://i.pinimg.com/736x/97/5d/86/975d868bd40b418decef530f26f4da3f.jpg" alt="Shield Network" class="card-hero-img">
+      <img src="https://raw.githubusercontent.com/consixou/Shield-Network-Launcher/main/src/assets/images/icon/icon.png" alt="Shield Network" class="card-hero-img">
     </div>
 
-    <!-- Play now -->
-    <div class="card card-play" onclick="copyIP()">
+    <!-- Download launcher -->
+    <a id="telecharger" href="https://github.com/consixou/Shield-Network-Launcher/releases" target="_blank" rel="noopener" class="card card-play" style="text-decoration:none">
       <div class="card-play-left">
-        <h2>Copier l'IP</h2>
-        <p>Java Edition · <strong>1.21.10</strong></p>
+        <h2 id="dl-title">Télécharger le launcher</h2>
+        <p id="dl-sub">Mods & version installés automatiquement</p>
       </div>
-      <div class="card-play-icon">⚔️</div>
-    </div>
+      <div class="card-play-icon">⬇️</div>
+    </a>
 
     <!-- Vote + Survival row -->
     <div class="card-vote">
@@ -237,31 +258,29 @@
 
 <!-- Steps -->
 <div class="steps-section" id="rejoindre">
-  <div class="steps-title"><span>☕</span> Comment rejoindre ?</div>
+  <div class="steps-title"><span>🚀</span> Comment rejoindre ?</div>
   <div class="steps-grid">
     <div class="step-card">
       <div class="step-n">01</div>
-      <div class="step-title">Lance Minecraft Java</div>
-      <div class="step-desc">Ouvre ton launcher et sélectionne la version <strong>1.21.10</strong> en Java Edition.</div>
+      <div class="step-title">Télécharge le launcher</div>
+      <div class="step-desc">Clique sur le bouton de téléchargement, il détecte ton système automatiquement.</div>
     </div>
     <div class="step-card">
       <div class="step-n">02</div>
-      <div class="step-title">Ajoute le serveur</div>
-      <div class="step-desc">Clique sur « Ajouter un serveur » et entre l'IP :<br><span class="step-ip" onclick="copyIP()">filo.helloserv.net</span></div>
+      <div class="step-title">Installe-le</div>
+      <div class="step-desc">Lance le fichier téléchargé puis connecte-toi avec ton compte Microsoft (premium).</div>
     </div>
     <div class="step-card">
       <div class="step-n">03</div>
-      <div class="step-title">Explore !</div>
-      <div class="step-desc">Connecte-toi et rejoins l'aventure. Passe aussi sur le Discord pour les events !</div>
+      <div class="step-title">Joue !</div>
+      <div class="step-desc">Clique sur <strong>Jouer</strong> puis <strong>Rejoindre</strong> : mods et connexion se font tout seuls. Passe aussi sur le Discord pour les events !</div>
     </div>
   </div>
 </div>
 
 <footer>
-  <p>© 2026 <strong>Shield Network</strong> · IP : <a href="#" onclick="copyIP();return false">filo.helloserv.net</a> · Minecraft Java 1.21.10 · Fait avec le ❤️</p>
+  <p>© 2026 <strong>Shield Network</strong> · Minecraft Java 1.21.10 · Fait avec le ❤️</p>
 </footer>
-
-<div class="toast" id="toast">✅ IP copiée !</div>
 
 <script>
   const bEl = document.getElementById('bubbles');
@@ -290,13 +309,60 @@
     el.addEventListener('mouseleave',()=>{cur.style.width='22px';cur.style.height='22px'});
   });
 
-  function copyIP(){
-    navigator.clipboard.writeText('filo.helloserv.net').then(()=>{
-      const t=document.getElementById('toast');
-      t.classList.add('show');
-      setTimeout(()=>t.classList.remove('show'),2500);
-    });
-  }
+  // --- Launcher download ---
+  (function(){
+    const REPO='consixou/Shield-Network-Launcher';
+    const dlCard=document.getElementById('telecharger');
+    const dlTitle=document.getElementById('dl-title');
+    const dlSub=document.getElementById('dl-sub');
+    const navDl=document.getElementById('nav-dl');
+
+    function formatSize(bytes){ return bytes ? (bytes/(1024*1024)).toFixed(0)+' Mo' : ''; }
+
+    function detectPlatform(){
+      const ua=navigator.userAgent||'';
+      if(/Mac/i.test(ua)) return 'mac';
+      if(/Linux/i.test(ua) && !/Android/i.test(ua)) return 'linux';
+      return 'win';
+    }
+
+    function findAsset(assets, parts){
+      return assets.find(a=>parts.every(p=>a.name.toLowerCase().includes(p)));
+    }
+
+    fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers:{ Accept:'application/vnd.github+json' } })
+      .then(res=>{ if(!res.ok) throw new Error('no release'); return res.json(); })
+      .then(release=>{
+        const assets=release.assets||[];
+        if(!assets.length) throw new Error('no assets');
+
+        const platform=detectPlatform();
+        const winX64=findAsset(assets,['win','x64'])||findAsset(assets,['win','.exe']);
+        const mac=findAsset(assets,['.dmg']);
+        const linux=findAsset(assets,['.appimage']);
+        const byPlatform={ win:winX64, mac, linux };
+        const asset=byPlatform[platform]||winX64||mac||linux;
+        if(!asset) throw new Error('no matching asset');
+
+        const labelByPlatform={ win:'Windows', mac:'macOS', linux:'Linux' };
+        const activePlatform = asset===winX64?'win':asset===mac?'mac':'linux';
+
+        dlCard.href=asset.browser_download_url;
+        dlCard.removeAttribute('target');
+        dlCard.removeAttribute('rel');
+        dlTitle.textContent=`Télécharger pour ${labelByPlatform[activePlatform]}`;
+        dlSub.innerHTML=`${release.tag_name||''}${asset.size?' · '+formatSize(asset.size):''} · installe tout automatiquement`;
+
+        if(navDl){
+          navDl.href=asset.browser_download_url;
+          navDl.removeAttribute('target');
+          navDl.removeAttribute('rel');
+        }
+      })
+      .catch(()=>{
+        dlSub.textContent='Premier build en préparation — voir sur GitHub';
+      });
+  })();
 </script>
 
 </body>
