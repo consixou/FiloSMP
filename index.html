@@ -1,369 +1,387 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta http-equiv="content-type" content="text/html; charset=UTF-8">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shield Network – Minecraft Java 1.21.10</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
-<link rel="icon" href="https://raw.githubusercontent.com/consixou/Shield-Network-Launcher/main/src/assets/images/icon/icon.png" type="image/png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shield Network — Serveur Minecraft Java 1.21.1</title>
+<meta name="description" content="Shield Network, serveur Minecraft Java 1.21.1 : metiers, economie vivante, hotel des ventes, quetes et un modpack de 64 mods. Telecharge le launcher, il installe tout.">
+<meta name="theme-color" content="#3be55b">
+<link rel="icon" href="icon.png" type="image/png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shield Network">
+<meta property="og:title" content="Shield Network — Serveur Minecraft Java 1.21.1">
+<meta property="og:description" content="Metiers, economie vivante, hotel des ventes, quetes et 64 mods. Le launcher installe tout.">
+<meta property="og:image" content="https://shieldnetwork.fr/logo.png">
+<meta property="og:url" content="https://shieldnetwork.fr/">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;800&display=swap" rel="stylesheet">
+
 <style>
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  :root{
-    --green:#22c55e;--green2:#16a34a;
-    --black:#0a0a0a;--dark:#111111;--darker:#0d0d0d;
-    --white:#ffffff;--text:#e5e5e5;
-    --card-r:20px;
-  }
-  html{scroll-behavior:smooth}
-  body{
-    font-family:'Nunito',sans-serif;
-    min-height:100vh;
-    background:linear-gradient(160deg,#0a0a0a 0%,#111111 40%,#0d1a0d 100%);
-    overflow-x:hidden;
-    cursor:none;
-  }
+:root {
+  --vert: #3be55b;
+  --vert-pale: #d9ffe4;
+  --gris: #9aa0a6;
+  --bord: rgba(255,255,255,0.9);
+}
 
-  #cur{position:fixed;width:22px;height:22px;border-radius:50%;background:rgba(34,197,94,0.5);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s;mix-blend-mode:screen}
-  #cur2{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--green);pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+* { box-sizing: border-box; }
 
-  .bg-glow{position:fixed;inset:0;z-index:0;pointer-events:none;transition:background .1s}
+html, body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: 'Poppins', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
 
-  .bubbles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-  .bubble{position:absolute;border-radius:50%;background:rgba(34,197,94,0.08);animation:rise var(--d,14s) ease-in infinite var(--del,0s)}
-  @keyframes rise{0%{transform:translateY(110vh) scale(1);opacity:0}10%{opacity:1}90%{opacity:.4}100%{transform:translateY(-10vh) scale(1.2);opacity:0}}
+/* La lueur verte du menu, qui suit le curseur. */
+#lueur {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse 45% 45% at 50% 35%, rgba(59,229,91,0.13) 0%, transparent 70%);
+  transition: background 0.9s ease-out;
+}
 
-  nav{
-    position:sticky;top:12px;z-index:100;
-    max-width:900px;margin:12px auto 0;
-    background:rgba(17,17,17,0.95);border:1px solid rgba(34,197,94,0.2);border-radius:999px;
-    display:flex;align-items:center;gap:0;
-    padding:8px 12px;
-    box-shadow:0 8px 32px rgba(0,0,0,0.5);
-    backdrop-filter:blur(12px);
-  }
-  .nav-logo{width:44px;height:44px;border-radius:12px;overflow:hidden;margin-right:12px;flex-shrink:0;box-shadow:0 0 16px rgba(34,197,94,0.5);background:#000;display:flex;align-items:center;justify-content:center}
-  .nav-logo img{width:100%;height:100%;object-fit:contain}
-  .nav-links{display:flex;gap:4px;flex:1}
-  .nav-links a{color:#a3a3a3;text-decoration:none;font-size:15px;font-weight:700;padding:8px 16px;border-radius:999px;transition:background .2s,color .2s}
-  .nav-links a:hover{background:rgba(34,197,94,0.15);color:var(--green)}
-  .nav-play{background:var(--green);color:#0a0a0a;border:none;padding:10px 24px;border-radius:999px;font-weight:900;font-size:15px;font-family:'Nunito',sans-serif;cursor:none;display:flex;align-items:center;gap:8px;transition:all .2s;box-shadow:0 4px 16px rgba(34,197,94,0.4);white-space:nowrap;text-decoration:none}
-  .nav-play:hover{background:var(--green2);transform:scale(1.04);box-shadow:0 6px 24px rgba(34,197,94,0.5)}
-  .nav-play::before{content:'⬇️';font-size:12px}
+/* Le voile sombre des bords, comme la vignette des ecrans du jeu. */
+#vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(ellipse 70% 60% at 50% 45%, transparent 0%, rgba(0,0,0,0.85) 100%);
+}
 
-  .main{position:relative;z-index:1;max-width:900px;margin:28px auto 40px;padding:0 16px}
+main {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 72px 20px 48px;
+}
 
-  .grid{display:grid;grid-template-columns:220px 1fr;grid-template-rows:auto auto auto;gap:14px}
+/* --- en-tete ------------------------------------------------------------ */
 
-  .card{border-radius:var(--card-r);overflow:hidden;position:relative;cursor:none;transition:transform .2s,box-shadow .2s}
-  .card:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 16px 40px rgba(0,0,0,0.4)}
+header { text-align: center; }
 
-  .card-discord{
-    grid-row:1/4;
-    background:linear-gradient(160deg,#1e1b4b 0%,#312e81 100%);
-    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
-    padding:24px 20px;min-height:480px;
-    box-shadow:0 8px 32px rgba(88,101,242,0.25);
-    border:1px solid rgba(99,102,241,0.2);
-  }
-  .card-discord .big-emoji{font-size:100px;position:absolute;top:30px;left:50%;transform:translateX(-50%);filter:drop-shadow(0 8px 24px rgba(0,0,0,0.25));animation:bob 3s ease-in-out infinite}
-  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-10px)}}
-  .card-discord .card-label{font-size:28px;font-weight:900;color:white;letter-spacing:.5px;margin-bottom:6px}
-  .card-discord .card-sub{font-size:13px;font-weight:700;color:rgba(255,255,255,.7);margin-bottom:18px}
-  .card-discord .card-btn{background:white;color:#4f46e5;border:none;padding:10px 24px;border-radius:999px;font-weight:900;font-size:14px;font-family:'Nunito',sans-serif;cursor:none;transition:all .2s}
-  .card-discord .card-btn:hover{background:#e0e7ff;transform:scale(1.05)}
+.logo {
+  width: min(540px, 86vw);
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 28px rgba(59,229,91,0.45));
+}
 
-  .card-hero{
-    grid-column:2;grid-row:1;
-    background:linear-gradient(135deg,#0a0a0a 0%,#111111 50%,#0d1f0d 100%);
-    display:flex;align-items:center;justify-content:space-between;
-    padding:28px 32px;gap:20px;
-    min-height:160px;
-    box-shadow:0 8px 32px rgba(0,0,0,0.4);
-    border:1px solid rgba(34,197,94,0.15);
-  }
-  .card-hero-text h1{font-size:clamp(20px,3vw,28px);font-weight:900;color:white;line-height:1.2;margin-bottom:12px}
-  .card-hero-text h1 span{color:var(--green)}
-  .card-hero-badge{background:rgba(34,197,94,.15);border:1.5px solid rgba(34,197,94,.35);color:var(--green);padding:5px 14px;border-radius:999px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:6px;margin-bottom:12px}
-  .card-hero-badge span{width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
-  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}50%{box-shadow:0 0 0 5px rgba(34,197,94,0)}}
-  .card-hero-img{width:110px;height:110px;flex-shrink:0;object-fit:contain;filter:drop-shadow(0 0 20px rgba(34,197,94,.6));animation:bob 3.5s ease-in-out infinite}
-  .hero-wordmark{max-width:260px;width:100%;height:auto;display:block;margin-top:4px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4))}
+.accroche {
+  margin: 14px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
 
-  .card-play{
-    grid-column:2;grid-row:2;
-    background:linear-gradient(135deg,var(--green) 0%,#15803d 100%);
-    display:flex;align-items:center;justify-content:space-between;
-    padding:24px 32px;cursor:none;
-    box-shadow:0 8px 32px rgba(34,197,94,0.35);
-  }
-  .card-play h2{font-size:clamp(22px,3vw,30px);font-weight:900;color:#0a0a0a;letter-spacing:.5px;text-transform:uppercase}
-  .card-play p{font-size:14px;font-weight:700;color:rgba(0,0,0,.7);margin-top:4px}
-  .card-play p strong{color:#0a0a0a}
-  .card-play-icon{font-size:56px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.2))}
+/* Le filet vert lumineux qui separe les blocs dans le jeu. */
+.filet {
+  height: 4px;
+  margin: 26px auto 0;
+  width: min(560px, 92%);
+  background: var(--vert-pale);
+  box-shadow:
+    0 0 0 1px var(--vert),
+    0 0 10px rgba(59,229,91,0.75),
+    0 0 26px rgba(59,229,91,0.45);
+}
 
-  .card-vote{
-    grid-column:2;grid-row:3;
-    display:grid;grid-template-columns:1fr 1fr;gap:14px;
-  }
-  .card-vote-inner{
-    background:linear-gradient(135deg,#14532d,#166534);
-    display:flex;align-items:center;justify-content:space-between;
-    padding:22px 24px;
-    box-shadow:0 8px 24px rgba(22,163,74,0.25);
-    border:1px solid rgba(34,197,94,0.2);
-    text-decoration:none;
-  }
-  .card-vote-inner h3{font-size:22px;font-weight:900;color:white;text-transform:uppercase;letter-spacing:.5px}
-  .card-vote-inner p{font-size:12px;color:rgba(255,255,255,.7);font-weight:700;margin-top:3px}
-  .card-vote-inner .v-icon{font-size:44px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.2))}
+/* --- les boutons du menu ------------------------------------------------ */
 
-  .card-survival{
-    background:linear-gradient(135deg,#1a1a1a,#0d0d0d);
-    display:flex;align-items:center;justify-content:space-between;
-    padding:22px 24px;
-    box-shadow:0 8px 24px rgba(0,0,0,0.4);
-    border:1px solid rgba(34,197,94,0.15);
-  }
-  .card-survival h3{font-size:22px;font-weight:900;color:white;text-transform:uppercase;letter-spacing:.5px}
-  .card-survival p{font-size:12px;color:rgba(255,255,255,.6);font-weight:700;margin-top:3px}
-  .card-survival .v-icon{font-size:44px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.2))}
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 44px auto 0;
+  width: min(520px, 100%);
+}
 
-  .steps-section{position:relative;z-index:1;max-width:900px;margin:0 auto 60px;padding:0 16px}
-  .steps-title{font-size:22px;font-weight:900;color:white;margin-bottom:16px;text-shadow:0 2px 8px rgba(0,0,0,.3)}
-  .steps-title span{color:#0a0a0a;background:var(--green);padding:2px 12px;border-radius:999px;margin-right:8px}
-  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .step-card{background:rgba(17,17,17,.7);backdrop-filter:blur(10px);border:1.5px solid rgba(34,197,94,.2);border-radius:var(--card-r);padding:24px;transition:all .2s;cursor:none}
-  .step-card:hover{background:rgba(34,197,94,.08);transform:translateY(-3px);border-color:rgba(34,197,94,.4)}
-  .step-n{font-size:42px;font-weight:900;color:rgba(34,197,94,.25);line-height:1;margin-bottom:8px}
-  .step-title{font-size:16px;font-weight:900;color:white;margin-bottom:6px}
-  .step-desc{font-size:13px;color:rgba(255,255,255,.7);line-height:1.6}
-  footer{position:relative;z-index:1;text-align:center;padding:0 16px 32px;color:rgba(255,255,255,.5);font-size:13px;font-weight:700}
-  footer strong{color:var(--green)}
-  footer a{color:var(--green)}
+.bouton {
+  display: block;
+  padding: 17px 22px 15px;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  border: 3px solid var(--bord);
+  /* les rayures diagonales de la texture des boutons du menu */
+  background:
+    repeating-linear-gradient(135deg,
+      rgba(255,255,255,0.055) 0 10px,
+      rgba(255,255,255,0.015) 10px 20px),
+    #0a0a0a;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: border-color 0.14s, box-shadow 0.14s, color 0.14s, transform 0.14s;
+}
 
-  @media(max-width:650px){
-    .grid{grid-template-columns:1fr;grid-template-rows:auto}
-    .card-discord{grid-row:auto;min-height:200px}
-    .card-hero{grid-row:auto;grid-column:auto}
-    .card-play{grid-row:auto;grid-column:auto}
-    .card-vote{grid-row:auto;grid-column:auto;grid-template-columns:1fr}
-    .steps-grid{grid-template-columns:1fr}
-    nav{border-radius:16px;top:8px}
-    .nav-links{display:none}
-  }
+.bouton:hover,
+.bouton:focus-visible {
+  border-color: var(--vert);
+  color: var(--vert);
+  box-shadow: 0 0 22px rgba(59,229,91,0.4), inset 0 0 22px rgba(59,229,91,0.12);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.bouton .detail {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  color: var(--gris);
+}
+
+/* Le bouton principal porte deja le vert, comme "Jouer" dans le menu. */
+.bouton.principal {
+  border-color: var(--vert);
+  box-shadow: 0 0 26px rgba(59,229,91,0.28);
+  font-size: 19px;
+  padding: 21px 22px 18px;
+}
+
+.bouton.principal:hover,
+.bouton.principal:focus-visible {
+  box-shadow: 0 0 38px rgba(59,229,91,0.6), inset 0 0 26px rgba(59,229,91,0.14);
+}
+
+/* --- comment rejoindre -------------------------------------------------- */
+
+section { margin-top: 72px; }
+
+h2 {
+  margin: 0 0 26px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gris);
+  text-align: center;
+}
+
+.etapes {
+  display: grid;
+  gap: 12px;
+}
+
+.etape {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 18px 20px;
+  background: #000;
+  border: 1px solid rgba(255,255,255,0.85);
+  box-shadow: inset 0 0 0 1px #000;
+}
+
+.etape .num {
+  flex: none;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(255,255,255,0.14);
+  letter-spacing: 0.04em;
+}
+
+.etape h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.etape p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--gris);
+}
+
+/* --- la saison ---------------------------------------------------------- */
+
+.saison {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pastille {
+  padding: 9px 15px;
+  border: 1px solid rgba(255,255,255,0.28);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #cfd6cf;
+}
+
+.pastille strong {
+  color: var(--vert);
+  font-weight: 800;
+}
+
+footer {
+  margin-top: 72px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: #5e645e;
+}
+
+footer a { color: var(--gris); text-decoration: none; }
+footer a:hover { color: var(--vert); }
+
+@media (max-width: 520px) {
+  main { padding-top: 48px; }
+  .bouton { font-size: 15px; letter-spacing: 0.12em; }
+  .bouton.principal { font-size: 16px; }
+  .etape { flex-direction: column; gap: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #lueur { transition: none; }
+  .bouton { transition: none; }
+}
 </style>
 </head>
+
 <body>
+<div id="lueur"></div>
+<div id="vignette"></div>
 
-<div class="bg-glow" id="bgGlow" style="background: radial-gradient(40% 40% at 50% 50%, rgba(34, 197, 94, 0.08) 0%, transparent 70%);"></div>
-<div class="bubbles" id="bubbles"></div>
-<div id="cur"></div>
-<div id="cur2"></div>
+<main>
+  <header>
+    <img class="logo" src="logo.png" alt="Shield Network" width="694" height="258">
+    <p class="accroche">Saison 6 · Minecraft Java 1.21.1</p>
+    <div class="filet"></div>
+  </header>
 
-<!-- Nav -->
-<nav>
-  <div class="nav-logo"><img src="https://raw.githubusercontent.com/consixou/Shield-Network-Launcher/main/src/assets/images/icon/icon.png" alt="Shield Network"></div>
-  <div class="nav-links">
-    <a href="#telecharger">Launcher</a>
-    <a href="#rejoindre">Rejoindre</a>
-    <a href="#features">Fonctionnalités</a>
-    <a href="https://discord.gg/58KawdBNRG" target="_blank">Discord</a>
-  </div>
-  <a id="nav-dl" class="nav-play" href="https://github.com/consixou/Shield-Network-Launcher/releases" target="_blank" rel="noopener">Télécharger</a>
-</nav>
-
-<!-- Main grid -->
-<div class="main">
-  <div class="grid">
-
-    <!-- Discord tall card -->
-    <a href="https://discord.gg/xhvsPmr6XA" target="_blank" class="card card-discord" style="text-decoration:none">
-      <svg class="big-emoji" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:100px;height:100px;fill:rgba(255,255,255,0.9);position:absolute;top:30px;left:50%;transform:translateX(-50%);filter:drop-shadow(0 8px 24px rgba(0,0,0,0.25));animation:bob 3s ease-in-out infinite"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"></path></svg>
-      <div class="card-label">DISCORD</div>
-      <div class="card-sub">Rejoins la communauté</div>
-      <button class="card-btn">Rejoindre →</button>
+  <nav class="menu">
+    <a class="bouton principal" id="telecharger"
+       href="https://github.com/consixou/Shield-Network-Releases/releases/download/launcher/Shield-Network-Setup.exe">
+      Télécharger le launcher
+      <span class="detail" id="detail">Windows 64 bits · il installe le jeu, les mods et les mises à jour</span>
     </a>
 
-    <!-- Hero -->
-    <div class="card card-hero" id="features">
-      <div class="card-hero-text">
-        <div class="card-hero-badge"><span></span> Serveur actif</div>
-        <h1>Bienvenue sur</h1>
-        <img src="data:image/png;base64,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" alt="Shield Network" class="hero-wordmark">
-      </div>
-      <img src="https://raw.githubusercontent.com/consixou/Shield-Network-Launcher/main/src/assets/images/icon/icon.png" alt="Shield Network" class="card-hero-img">
-    </div>
-
-    <!-- Download launcher -->
-    <a id="telecharger" href="https://github.com/consixou/Shield-Network-Launcher/releases" target="_blank" rel="noopener" class="card card-play" style="text-decoration:none">
-      <div class="card-play-left">
-        <h2 id="dl-title">Télécharger le launcher</h2>
-        <p id="dl-sub">Mods & version installés automatiquement</p>
-      </div>
-      <div class="card-play-icon">⬇️</div>
+    <a class="bouton" href="https://discord.gg/vKUcTQaAV8" target="_blank" rel="noopener">
+      Discord
+      <span class="detail">Annonces, events et entraide</span>
     </a>
 
-    <!-- Vote + Survival row -->
-    <div class="card-vote">
-      <a href="https://serveur-prive.net/minecraft/shieldnetwork/vote" target="_blank" class="card card-vote-inner">
+    <a class="bouton" href="https://serveur-prive.net/minecraft/shieldnetwork/vote" target="_blank" rel="noopener">
+      Voter pour le serveur
+      <span class="detail">Une fois toutes les 90 minutes, ça aide beaucoup</span>
+    </a>
+  </nav>
+
+  <section>
+    <h2>Comment rejoindre</h2>
+    <div class="etapes">
+      <div class="etape">
+        <span class="num">01</span>
         <div>
-          <h3>VOTER</h3>
-          <p>Soutiens le serveur</p>
+          <h3>Télécharge le launcher</h3>
+          <p>Le bouton vert au-dessus. Rien d'autre à installer : le launcher s'occupe de Java, du modpack et des mises à jour.</p>
         </div>
-        <div class="v-icon">🗳️</div>
-      </a>
-      <div class="card card-survival">
+      </div>
+      <div class="etape">
+        <span class="num">02</span>
         <div>
-          <h3>SURVIE</h3>
-          <p>Monde libre · SMP</p>
+          <h3>Connecte-toi</h3>
+          <p>Lance le fichier téléchargé, puis connecte-toi avec ton compte Microsoft. Il faut un compte Minecraft Java officiel.</p>
         </div>
-        <div class="v-icon">🏔️</div>
+      </div>
+      <div class="etape">
+        <span class="num">03</span>
+        <div>
+          <h3>Joue</h3>
+          <p>Clique sur Jouer. Le launcher télécharge les mods qui manquent, lance le jeu et te connecte au serveur tout seul.</p>
+        </div>
       </div>
     </div>
+  </section>
 
-  </div>
-</div>
+  <section>
+    <h2>La saison 6</h2>
+    <div class="saison">
+      <span class="pastille"><strong>8</strong> métiers</span>
+      <span class="pastille">Économie <strong>vivante</strong></span>
+      <span class="pastille">Hôtel des ventes</span>
+      <span class="pastille">Quêtes quotidiennes</span>
+      <span class="pastille"><strong>64</strong> mods</span>
+      <span class="pastille">Homes &amp; grades</span>
+      <span class="pastille">Classements</span>
+    </div>
+  </section>
 
-<!-- Steps -->
-<div class="steps-section" id="rejoindre">
-  <div class="steps-title"><span>🚀</span> Comment rejoindre ?</div>
-  <div class="steps-grid">
-    <div class="step-card">
-      <div class="step-n">01</div>
-      <div class="step-title">Télécharge le launcher</div>
-      <div class="step-desc">Clique sur le bouton de téléchargement, il détecte ton système automatiquement.</div>
-    </div>
-    <div class="step-card">
-      <div class="step-n">02</div>
-      <div class="step-title">Installe-le</div>
-      <div class="step-desc">Lance le fichier téléchargé puis connecte-toi avec ton compte Microsoft (premium).</div>
-    </div>
-    <div class="step-card">
-      <div class="step-n">03</div>
-      <div class="step-title">Joue !</div>
-      <div class="step-desc">Clique sur <strong>Jouer</strong> puis <strong>Rejoindre</strong> : mods et connexion se font tout seuls. Passe aussi sur le Discord pour les events !</div>
-    </div>
-  </div>
-</div>
-
-<footer>
-  <p>© 2026 <strong>Shield Network</strong> · Minecraft Java 1.21.10 · Fait avec le ❤️</p>
-</footer>
+  <footer>
+    © 2026 Shield Network · Minecraft Java 1.21.1 ·
+    <a href="https://discord.gg/vKUcTQaAV8" target="_blank" rel="noopener">Discord</a>
+  </footer>
+</main>
 
 <script>
-  const bEl = document.getElementById('bubbles');
-  for(let i=0;i<18;i++){
-    const b=document.createElement('div'); b.className='bubble';
-    const s=20+Math.random()*80;
-    b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;--d:${10+Math.random()*14}s;--del:${Math.random()*14}s`;
-    bEl.appendChild(b);
-  }
+// La lueur suit le curseur, doucement.
+(function () {
+  var lueur = document.getElementById('lueur');
+  if (!lueur || !window.matchMedia || window.matchMedia('(hover: none)').matches) return;
+  window.addEventListener('pointermove', function (e) {
+    var x = (e.clientX / window.innerWidth * 100).toFixed(1);
+    var y = (e.clientY / window.innerHeight * 100).toFixed(1);
+    lueur.style.background = 'radial-gradient(ellipse 45% 45% at ' + x + '% ' + y + '%, rgba(59,229,91,0.13) 0%, transparent 70%)';
+  }, { passive: true });
+})();
 
-  const cur=document.getElementById('cur'), cur2=document.getElementById('cur2');
-  let cx=0,cy=0,cx2=0,cy2=0;
-  document.addEventListener('mousemove',e=>{
-    cx=e.clientX; cy=e.clientY;
-    cur2.style.left=cx+'px'; cur2.style.top=cy+'px';
-    const px=(cx/innerWidth*100).toFixed(1)+'%', py=(cy/innerHeight*100).toFixed(1)+'%';
-    document.getElementById('bgGlow').style.background=`radial-gradient(ellipse 40% 40% at ${px} ${py},rgba(34,197,94,0.1) 0%,transparent 70%)`;
-  });
-  (function animCur(){
-    cx2+=(cx-cx2)*0.12; cy2+=(cy-cy2)*0.12;
-    cur.style.left=cx2+'px'; cur.style.top=cy2+'px';
-    requestAnimationFrame(animCur);
-  })();
-  document.querySelectorAll('a,button,.card').forEach(el=>{
-    el.addEventListener('mouseenter',()=>{cur.style.width='44px';cur.style.height='44px'});
-    el.addEventListener('mouseleave',()=>{cur.style.width='22px';cur.style.height='22px'});
-  });
+// Le numero de version vient de la release publique ; si l'appel echoue, le
+// bouton garde son texte et son lien, qui fonctionnent sans Javascript.
+(function () {
+  var detail = document.getElementById('detail');
+  if (!detail || !window.fetch) return;
+  fetch('https://api.github.com/repos/consixou/Shield-Network-Releases/releases/tags/launcher',
+        { headers: { Accept: 'application/vnd.github+json' } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (release) {
+      if (!release) return;
+      var exe = (release.assets || []).filter(function (a) { return /\.exe$/i.test(a.name); })[0];
+      var version = (release.name || '').match(/\d+\.\d+\.\d+/);
+      var bouts = ['Windows 64 bits'];
+      if (version) bouts.push('version ' + version[0]);
+      if (exe) bouts.push(Math.round(exe.size / 1048576) + ' Mo');
+      detail.textContent = bouts.join(' · ');
+    })
+    .catch(function () { /* on garde le texte par defaut */ });
+})();
 
-  // --- Launcher download ---
-  (function(){
-    const REPO='consixou/Shield-Network-Launcher';
-    const dlCard=document.getElementById('telecharger');
-    const dlTitle=document.getElementById('dl-title');
-    const dlSub=document.getElementById('dl-sub');
-    const navDl=document.getElementById('nav-dl');
-
-    function formatSize(bytes){ return bytes ? (bytes/(1024*1024)).toFixed(0)+' Mo' : ''; }
-
-    function detectPlatform(){
-      const ua=navigator.userAgent||'';
-      if(/Mac/i.test(ua)) return 'mac';
-      if(/Linux/i.test(ua) && !/Android/i.test(ua)) return 'linux';
-      return 'win';
-    }
-
-    function findAsset(assets, parts){
-      return assets.find(a=>parts.every(p=>a.name.toLowerCase().includes(p)));
-    }
-
-    fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers:{ Accept:'application/vnd.github+json' } })
-      .then(res=>{ if(!res.ok) throw new Error('no release'); return res.json(); })
-      .then(release=>{
-        const assets=release.assets||[];
-        if(!assets.length) throw new Error('no assets');
-
-        const platform=detectPlatform();
-        const winX64=findAsset(assets,['win','x64'])||findAsset(assets,['win','.exe']);
-        const mac=findAsset(assets,['.dmg']);
-        const linux=findAsset(assets,['.appimage']);
-        const byPlatform={ win:winX64, mac, linux };
-        const asset=byPlatform[platform]||winX64||mac||linux;
-        if(!asset) throw new Error('no matching asset');
-
-        const labelByPlatform={ win:'Windows', mac:'macOS', linux:'Linux' };
-        const activePlatform = asset===winX64?'win':asset===mac?'mac':'linux';
-
-        dlCard.href=asset.browser_download_url;
-        dlCard.removeAttribute('target');
-        dlCard.removeAttribute('rel');
-        dlTitle.textContent=`Télécharger pour ${labelByPlatform[activePlatform]}`;
-        dlSub.innerHTML=`${release.tag_name||''}${asset.size?' · '+formatSize(asset.size):''} · installe tout automatiquement`;
-
-        if(navDl){
-          navDl.href=asset.browser_download_url;
-          navDl.removeAttribute('target');
-          navDl.removeAttribute('rel');
-        }
-      })
-      .catch(()=>{
-        dlSub.textContent='Premier build en préparation — voir sur GitHub';
-      });
-  })();
+// Les joueurs sur Mac ou Linux doivent le savoir avant de cliquer.
+(function () {
+  var detail = document.getElementById('detail');
+  if (!detail) return;
+  var p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+  if (/win/i.test(p)) return;
+  var note = document.createElement('span');
+  note.className = 'detail';
+  note.style.color = '#f1c40f';
+  note.textContent = 'Installeur Windows — demande sur le Discord pour Mac ou Linux';
+  detail.parentNode.appendChild(note);
+})();
 </script>
-
 </body>
 </html>
